@@ -1,0 +1,9 @@
+# Audios generados y tus grabaciones (no se suben a GitHub)
+salida/
+*.wav
+*.mp3
+*.m4a
+*.flac
+.venv/
+venv/
+__pycache__/

@@ -1,0 +1,4 @@
+# Una frase por línea. Las líneas que empiezan con # se ignoran.
+Hola, bienvenidos a La Ñapa, domicilios de barrio en Soacha.
+Tu pedido ya va en camino, llega en unos veinte minutos.
+Gracias por comprar en el barrio.

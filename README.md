@@ -8,3 +8,6 @@ React + Vite + TypeScript + Tailwind + Supabase. Diseño en `DESIGN.md`.
 - `npm run dev` — probar en tu computador
 - `npm run build` — compilar para publicar
 - `node scripts/generar-iconos.mjs` — regenerar íconos (usa `logo-512.png`, `logo-192.png` y `logo-32.png` de la raíz si existen)
+
+## Extra
+- `voz-clon/` — herramienta aparte para clonar tu voz gratis con Qwen3-TTS (ver `voz-clon/README.md`)
