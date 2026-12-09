@@ -1,4 +1,0 @@
-qwen-tts
-soundfile
-faster-whisper
-gradio
