@@ -1,50 +1,80 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Constitución de La Ñapa
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Primero el celular
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- Toda pantalla DEBE diseñarse y revisarse primero a 360 px de ancho, sin desplazamiento horizontal.
+- Las zonas táctiles DEBEN medir al menos 44 × 44 px.
+- Los campos de texto DEBEN usar letra de 16 px o más.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Razón:** casi todos los vecinos entran desde el celular, muchos con Android de gama media.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Liviana para datos limitados
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- Cada sección DEBE descargarse solo cuando se visita.
+- Las fotos de productos DEBEN comprimirse a WebP, con un máximo de 800 px.
+- Solo se cargan los pesos de letra que se usan.
+- Toda dependencia nueva DEBE justificarse en el plan, incluido cuánto pesa para el usuario.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Razón:** cada descarga innecesaria le cuesta datos al vecino.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Español sencillo y cercano
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- Todo texto visible DEBE estar en español, tratar de "tú" y usar frases cortas, sin tecnicismos.
+- Los mensajes de error NO DEBEN culpar al usuario.
+- Los precios DEBEN mostrarse en pesos colombianos, con punto de miles y sin decimales
+  (`$12.000`), usando la función `cop` de `src/lib/formato.ts`.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Razón:** la app debe sentirse como un vecino que te trae el pedido.
+
+### IV. Claves y datos protegidos (NO NEGOCIABLE)
+
+- La clave `service_role` de Supabase NUNCA va en el frontend, en una variable `VITE_*` ni en el
+  repositorio. El frontend usa solo la clave pública (`anon`).
+- Los archivos `.env` con valores reales NO DEBEN subirse a GitHub.
+- Toda tabla accesible desde el frontend DEBE tener activada la seguridad por filas (RLS), con
+  políticas para cada rol: cliente, tienda, domiciliario y administrador.
+- Las respuestas de Supabase NO DEBEN guardarse en la caché de la PWA.
+
+**Razón:** `service_role` se salta todos los permisos, y la clave pública queda a la vista de
+cualquiera. Sin RLS, los datos de los vecinos quedarían expuestos.
+
+### V. Interfaz consistente y completa
+
+- `DESIGN.md` manda en colores, letras, espacios, componentes y tono. Los cambios de diseño se
+  hacen primero allí.
+- Se DEBEN reutilizar los componentes de `src/components` antes de crear otros.
+- Toda pantalla que cargue datos DEBE tener estado de carga, vacío y error.
+
+**Razón:** una app pareja y que siempre explica lo que pasa genera confianza.
+
+## Restricciones técnicas y de diseño
+
+- Tecnología base: React, Vite, TypeScript, Tailwind y Supabase, como PWA instalable. Cambiarla
+  exige una enmienda.
+- Zonas de servicio: El Danubio, Hogares Soacha, Prado Vega y Ciudad Verde.
+- El verde es el único color de acción. El amarillo se reserva para la "ñapa" y nunca es botón
+  principal.
+- Los íconos de interfaz son de Lucide. No se usan emojis como íconos.
+
+## Flujo de trabajo y calidad
+
+- Cada función nueva sigue el orden: especificación, plan, tareas, implementación y revisión final.
+  Los ajustes pequeños de texto o estilo pueden hacerse directamente.
+- La especificación describe qué se necesita y por qué. La tecnología va en el plan.
+- Antes de dar una función por terminada, `npm run build` y `npm run lint` DEBEN pasar, y sus
+  pantallas DEBEN revisarse a 360 px en modo claro y oscuro.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Esta constitución prevalece sobre las demás prácticas del proyecto. `DESIGN.md` detalla el
+  diseño; si se contradicen, se corrige uno de los dos antes de seguir.
+- **Enmiendas:** se hacen con `/speckit-constitution`, explican el motivo y requieren la aprobación
+  de la persona dueña del proyecto.
+- **Versiones:** MAYOR si se elimina o redefine un principio; MENOR si se agrega o amplía uno;
+  PARCHE si solo se aclara la redacción.
+- **Cumplimiento:** cada plan DEBE comprobar estos principios antes de programar. Toda excepción
+  se justifica por escrito en el plan. El principio IV no admite excepciones.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-26 | **Last Amended**: 2026-12-26
